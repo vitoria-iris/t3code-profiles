@@ -278,6 +278,7 @@ import { isSidebarUtilityPage } from "./sidebar/mainAppLocation";
 import { onNavigationBlocked } from "../lib/navigationBlockers";
 import { restoreFocusOnThreadReenter } from "../lib/terminalFocus";
 import { SidebarThreadHeader } from "./sidebar/SidebarThreadHeader";
+import { Profiles } from "./sidebar/Profiles";
 import { SidebarProjectScopeMenu } from "./sidebar/SidebarProjectScopeMenu";
 import {
   composerDraftHasUserContent,
@@ -3796,6 +3797,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               if (showRecentSearches) clearSearchHighlight();
             }}
           >
+            <Profiles groups={scopeGroups} keys={persistedProjectScopeKeys} apply={setProjectScopeKeys} />
             <SidebarThreadHeader
               hasProjects={projects.length > 0 || excludedIds.length > 0}
               projectScope={
